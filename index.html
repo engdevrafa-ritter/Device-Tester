@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Device Tester</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div class="app">
+
+  <!-- Cabeçalho -->
+  <div class="header">
+    <h1><i class="ti ti-device-mobile"></i> Device Tester</h1>
+    <p>Teste as funções do seu smartphone</p>
+    <span class="os-badge" id="os-badge" style="background:#E6F1FB;color:#185FA5;">
+      <i class="ti ti-loader"></i> Detectando sistema...
+    </span>
+  </div>
+
+  <!-- Informações do dispositivo -->
+  <div class="info-panel">
+    <div class="info-row"><span class="info-label">Sistema</span>    <span class="info-val" id="d-os">—</span></div>
+    <div class="info-row"><span class="info-label">Navegador</span>  <span class="info-val" id="d-browser">—</span></div>
+    <div class="info-row"><span class="info-label">Tela</span>       <span class="info-val" id="d-screen">—</span></div>
+    <div class="info-row"><span class="info-label">Tipo de tela</span><span class="info-val" id="d-screentype">—</span></div>
+    <div class="info-row"><span class="info-label">Conexão</span>    <span class="info-val" id="d-net">—</span></div>
+    <div class="info-row"><span class="info-label">Memória</span>    <span class="info-val" id="d-mem">—</span></div>
+    <div class="info-row"><span class="info-label">Bateria</span>    <span class="info-val" id="d-battery">—</span></div>
+  </div>
+
+  <!-- Câmeras -->
+  <div class="section-label">Câmeras</div>
+  <div class="grid">
+    <div class="card" id="card-cam-front" onclick="testCameraFront()">
+      <div class="card-icon"><i class="ti ti-camera-selfie"></i></div>
+      <div class="card-title">Câmera Frontal</div>
+      <div class="card-status" id="s-cam-front">Toque para testar</div>
+    </div>
+    <div class="card" id="card-cam-back" onclick="testCameraBack()">
+      <div class="card-icon"><i class="ti ti-camera"></i></div>
+      <div class="card-title">Câmeras Traseiras</div>
+      <div class="card-status" id="s-cam-back">Toque para testar</div>
+    </div>
+  </div>
+
+  <!-- Áudio -->
+  <div class="section-label">Áudio</div>
+  <div class="grid">
+    <div class="card" id="card-speaker" onclick="testSpeaker()">
+      <div class="card-icon"><i class="ti ti-volume"></i></div>
+      <div class="card-title">Alto-falante</div>
+      <div class="card-status" id="s-speaker">Toque para testar</div>
+    </div>
+    <div class="card" id="card-mic" onclick="testMic()">
+      <div class="card-icon"><i class="ti ti-microphone"></i></div>
+      <div class="card-title">Microfone</div>
+      <div class="card-status" id="s-mic">Toque para testar</div>
+    </div>
+    <div class="card" id="card-call" onclick="testCall()">
+      <div class="card-icon"><i class="ti ti-phone"></i></div>
+      <div class="card-title">Ligação</div>
+      <div class="card-status" id="s-call">Toque para testar</div>
+    </div>
+    <div class="card" id="card-earpiece" onclick="testEarpiece()">
+      <div class="card-icon"><i class="ti ti-headphones"></i></div>
+      <div class="card-title">Auricular</div>
+      <div class="card-status" id="s-earpiece">Toque para testar</div>
+    </div>
+  </div>
+
+  <!-- Conectividade -->
+  <div class="section-label">Conectividade</div>
+  <div class="grid">
+    <div class="card" id="card-wifi" onclick="testWifi()">
+      <div class="card-icon"><i class="ti ti-wifi"></i></div>
+      <div class="card-title">Wi-Fi</div>
+      <div class="card-status" id="s-wifi">Toque para testar</div>
+    </div>
+    <div class="card" id="card-bluetooth" onclick="testBluetooth()">
+      <div class="card-icon"><i class="ti ti-bluetooth"></i></div>
+      <div class="card-title">Bluetooth</div>
+      <div class="card-status" id="s-bluetooth">Toque para testar</div>
+    </div>
+  </div>
+
+  <!-- Sensores -->
+  <div class="section-label">Sensores</div>
+  <div class="grid">
+    <div class="card" id="card-proximity" onclick="testProximity()">
+      <div class="card-icon"><i class="ti ti-radar"></i></div>
+      <div class="card-title">Proximidade</div>
+      <div class="card-status" id="s-proximity">Toque para testar</div>
+    </div>
+    <div class="card" id="card-motion" onclick="testMotion()">
+      <div class="card-icon"><i class="ti ti-rotate"></i></div>
+      <div class="card-title">Acelerômetro</div>
+      <div class="card-status" id="s-motion">Toque para testar</div>
+    </div>
+    <div class="card" id="card-orient" onclick="testOrient()">
+      <div class="card-icon"><i class="ti ti-phone-rotated"></i></div>
+      <div class="card-title">Giroscópio</div>
+      <div class="card-status" id="s-orient">Toque para testar</div>
+    </div>
+    <div class="card" id="card-barometer" onclick="testBarometer()">
+      <div class="card-icon"><i class="ti ti-gauge"></i></div>
+      <div class="card-title">Barômetro</div>
+      <div class="card-status" id="s-barometer">Toque para testar</div>
+    </div>
+    <div class="card" id="card-geo" onclick="testGeo()">
+      <div class="card-icon"><i class="ti ti-map-pin"></i></div>
+      <div class="card-title">GPS / Localização</div>
+      <div class="card-status" id="s-geo">Toque para testar</div>
+    </div>
+  </div>
+
+  <!-- Interação -->
+  <div class="section-label">Interação</div>
+  <div class="grid">
+    <div class="card" id="card-touch" onclick="testTouch()">
+      <div class="card-icon"><i class="ti ti-hand-finger"></i></div>
+      <div class="card-title">Multi-touch</div>
+      <div class="card-status" id="s-touch">Toque para testar</div>
+    </div>
+    <div class="card" id="card-vibra" onclick="testVibra()">
+      <div class="card-icon"><i class="ti ti-wave-sine"></i></div>
+      <div class="card-title">Vibração</div>
+      <div class="card-status" id="s-vibra">Toque para testar</div>
+    </div>
+    <div class="card" id="card-biometrics" onclick="testBiometrics()">
+      <div class="card-icon"><i class="ti ti-fingerprint"></i></div>
+      <div class="card-title">Biometria</div>
+      <div class="card-status" id="s-biometrics">Toque para testar</div>
+    </div>
+    <div class="card" id="card-faceid" onclick="testFaceId()">
+      <div class="card-icon"><i class="ti ti-face-id"></i></div>
+      <div class="card-title">Face ID</div>
+      <div class="card-status" id="s-faceid">Toque para testar</div>
+    </div>
+  </div>
+
+  <!-- Hardware -->
+  <div class="section-label">Hardware</div>
+  <div class="grid">
+    <div class="card" id="card-charger" onclick="testCharger()">
+      <div class="card-icon"><i class="ti ti-plug"></i></div>
+      <div class="card-title">Conector de Carga</div>
+      <div class="card-status" id="s-charger">Toque para testar</div>
+    </div>
+    <div class="card" id="card-battery" onclick="testBattery()">
+      <div class="card-icon"><i class="ti ti-battery-2"></i></div>
+      <div class="card-title">Bateria</div>
+      <div class="card-status" id="s-battery">Toque para testar</div>
+    </div>
+    <div class="card" id="card-screentype" onclick="testScreen()">
+      <div class="card-icon"><i class="ti ti-device-mobile"></i></div>
+      <div class="card-title">Tipo de Tela</div>
+      <div class="card-status" id="s-screentype">Toque para testar</div>
+    </div>
+  </div>
+
+  <!-- Saída -->
+  <div class="sensor-box" id="sensor-output">Aguardando teste...</div>
+
+  <!-- Botão geral -->
+  <button class="btn-all" onclick="runAllTests()">
+    <i class="ti ti-player-play"></i> Testar Tudo
+  </button>
+
+</div>
+<script src="app.js"></script>
+</body>
+</html>
